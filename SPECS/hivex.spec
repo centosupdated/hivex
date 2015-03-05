@@ -6,8 +6,8 @@
 %endif
 
 Name:           hivex
-Version:        1.3.8
-Release:        4%{?dist}
+Version:        1.3.10
+Release:        5.7%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -17,10 +17,20 @@ Source0:        http://libguestfs.org/download/hivex/%{name}-%{version}.tar.gz
 
 # Fix Perl directory install path.
 Patch0:         %{name}-1.3.8-dirs.patch
-
-# Use VENDOR*DIR instead of SITE*DIR (not yet upstream).
-Patch2:         ruby-vendor-not-site.patch
 BuildRequires:  autoconf, automake, libtool, gettext-devel
+
+# Upstream patches to fix RHBZ#1145056
+Patch1:         0001-value-Set-errno-0-on-non-error-path-in-hivex_value_d.patch
+Patch2:         0002-hivexml-Tidy-up-error-handling-and-printing.patch
+Patch3:         0001-lib-Don-t-leak-errno-from-_hivex_recode-function.patch
+
+# Upstream patches to fix RHBZ#1158992
+Patch4:         0001-handle-Refuse-to-open-files-8192-bytes-in-size.patch
+Patch5:         0002-handle-Check-that-pages-do-not-extend-beyond-the-end.patch
+
+# Fix typo in documentation (RHBZ#1099286).
+# Patch contains upstream fix + generated code.
+Patch6:         0001-generator-Fix-a-spelling-mistake-in-the-documentatio.patch
 
 BuildRequires:  perl
 BuildRequires:  perl-Test-Simple
@@ -138,7 +148,7 @@ python-%{name} contains Python bindings for %{name}.
 %package -n ruby-%{name}
 Summary:       Ruby bindings for %{name}
 Requires:      %{name} = %{version}-%{release}
-Requires:      ruby(release) = 2.0.0
+Requires:      ruby(release)
 Requires:      ruby
 Provides:      ruby(hivex) = %{version}
 
@@ -150,13 +160,18 @@ ruby-%{name} contains Ruby bindings for %{name}.
 %setup -q
 
 %patch0 -p1 -b .dirs
-%patch2 -p1 -b .rubyvendor
 autoreconf -i
 
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
 
 %build
 %configure --disable-static
-make %{?_smp_mflags}
+make V=1 INSTALLDIRS=vendor %{?_smp_mflags}
 
 
 %check
@@ -172,7 +187,7 @@ rm -f  $RPM_BUILD_ROOT%{_libdir}/ocaml/stublibs/*hivex*
 
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+make install DESTDIR=$RPM_BUILD_ROOT INSTALLDIRS=vendor
 
 # Remove unwanted libtool *.la file:
 rm $RPM_BUILD_ROOT%{_libdir}/libhivex.la
@@ -254,6 +269,30 @@ rm $RPM_BUILD_ROOT%{python_sitearch}/libhivexmod.la
 
 
 %changelog
+* Mon Nov 17 2014 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-5.7
+- Fix: "Argument list too long" when using virt-v2v on Windows guest
+  with French copy of Citrix installed
+  related: rhbz#1145056
+
+* Mon Nov 17 2014 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-5.6
+- Fix: typo in man page
+  resolves: rhbz#1099286
+
+* Thu Nov 13 2014 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-5.4
+- Fix: hivex missing checks for small/truncated files
+  resolves: rhbz#1158992
+
+* Wed Sep 24 2014 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-5.3
+- Fix: hivexml generates "Argument list too long" error.
+  resolves: rhbz#1145056
+
+* Fri Aug 08 2014 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-5.2
+- Resolves: rhbz#1125544
+
+* Mon Jul 21 2014 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-5.1
+- Rebase to hivex 1.3.10.
+  resolves: rhbz#1023978
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.3.8-4
 - Mass rebuild 2014-01-24
 
