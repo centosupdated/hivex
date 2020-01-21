@@ -10,7 +10,7 @@
 
 Name:           hivex
 Version:        1.3.15
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -276,6 +276,11 @@ make check
 
 
 %changelog
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 1.3.15-7
+- Rebuild all virt packages to fix RHEL's upgrade path
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
+
 * Fri Dec 14 2018 Richard W.M. Jones <rjones@redhat.com> - 1.3.15-6
 - Drop hivex-static subpackage
   resolves: rhbz#1560207
