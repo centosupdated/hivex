@@ -1,7 +1,7 @@
 From d4f5c255832391ba6132959d1ded57ce9286e7d6 Mon Sep 17 00:00:00 2001
 From: Dawid Zamirski <dzamirski@datto.com>
 Date: Thu, 16 Feb 2017 18:17:25 -0500
-Subject: [PATCH 11/12] hivexsh: add -u flag for HIVEX_OPEN_UNSAFE.
+Subject: [PATCH 11/14] hivexsh: add -u flag for HIVEX_OPEN_UNSAFE.
 
 and pass it to hivex_open. Additionally make hivex_value_value failures
 non-critical in this mode when iterating through node children/values.
