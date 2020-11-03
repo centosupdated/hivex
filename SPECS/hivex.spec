@@ -9,8 +9,8 @@
 %global verify_tarball_signature 1
 
 Name:           hivex
-Version:        1.3.15
-Release:        7%{?dist}
+Version:        1.3.18
+Release:        20%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -26,10 +26,9 @@ Source1:        http://libguestfs.org/download/hivex/%{name}-%{version}.tar.gz.s
 Source2:       libguestfs.keyring
 %endif
 
-# Upstream patch to fix injection of LDFLAGS.
-# https://bugzilla.redhat.com/show_bug.cgi?id=1548536
-Patch1:         0001-ocaml-Link-the-C-bindings-with-LDFLAGS-RHBZ-1548536.patch
-BuildRequires:  autoconf, automake, libtool, gettext-devel
+# Patches - all upstream since 1.3.18.
+Patch0001:      0001-Win-Hivex-Regedit-Accept-CRLF-line-endings.patch
+Patch0002:      0002-Win-Hivex-Regedit-Ignore-comments.patch
 
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-devel
@@ -176,13 +175,10 @@ gpgv2 --homedir "$tmphome" --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %setup -q
 %autopatch -p1
 
-# Because the patch touches Makefile.am, rerun autotools.
-autoreconf -i -f
-
 
 %build
 %configure \
-    PYTHON=/usr/bin/python3 \
+    PYTHON=%{__python3} \
     --disable-static \
 %if !%{with ocaml}
     --disable-ocaml \
@@ -209,13 +205,15 @@ rm $RPM_BUILD_ROOT%{python3_sitearch}/libhivexmod.la
 
 
 %check
-make check
-
-
-%post -p /sbin/ldconfig
-
-%postun -p /sbin/ldconfig
-
+if ! make check -k; then
+    for f in $( find -name test-suite.log | xargs grep -l ^FAIL: ); do
+        echo
+        echo "***" $f "***"
+        cat $f
+        echo
+    done
+    exit 1
+fi
 
 %files -f %{name}.lang
 %doc README LICENSE
@@ -276,6 +274,14 @@ make check
 
 
 %changelog
+* Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.3.18
+- Resolves: bz#1810193
+  (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
+* Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.3.18
+- Resolves: bz#1810193
+  (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
 * Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 1.3.15-7
 - Rebuild all virt packages to fix RHEL's upgrade path
 - Resolves: rhbz#1695587
