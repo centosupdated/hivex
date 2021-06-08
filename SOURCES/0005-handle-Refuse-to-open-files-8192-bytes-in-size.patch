@@ -1,7 +1,7 @@
 From ebcb61e3d88d99b929b4d8ccaad837a871c102d8 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 30 Oct 2014 13:50:39 +0000
-Subject: [PATCH 05/14] handle: Refuse to open files < 8192 bytes in size.
+Subject: [PATCH 05/15] handle: Refuse to open files < 8192 bytes in size.
 
 These cannot be valid hives, since they don't contain a full header
 page and at least a single page of data (in other words they couldn't

@@ -1,7 +1,7 @@
 From d5ae3045970a815d2bdac768d6924b31f3b8b4ca Mon Sep 17 00:00:00 2001
 From: Matt Coleman <matt@datto.com>
 Date: Sat, 3 Dec 2016 15:25:43 -0500
-Subject: [PATCH 14/14] Increase HIVEX_MAX_SUBKEYS and HIVEX_MAX_VALUES
+Subject: [PATCH 14/15] Increase HIVEX_MAX_SUBKEYS and HIVEX_MAX_VALUES
 
 This increases the defined limits based on counts observed in the
 Microsoft\Windows NT\CurrentVersion subkey of the software hive.
