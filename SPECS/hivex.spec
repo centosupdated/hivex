@@ -10,7 +10,7 @@
 
 Name:           hivex
 Version:        1.3.18
-Release:        20%{?dist}
+Release:        21%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -29,6 +29,9 @@ Source2:       libguestfs.keyring
 # Patches - all upstream since 1.3.18.
 Patch0001:      0001-Win-Hivex-Regedit-Accept-CRLF-line-endings.patch
 Patch0002:      0002-Win-Hivex-Regedit-Ignore-comments.patch
+
+# Bounds check for block exceeding page length (CVE-2021-3504).
+Patch0003:      0001-lib-handle.c-Bounds-check-for-block-exceeding-page-l.patch
 
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-devel
@@ -274,6 +277,10 @@ fi
 
 
 %changelog
+* Sat Apr 17 2021 Richard W.M. Jones <rjones@redhat.com> - 1.3.18-21
+- Bounds check for block exceeding page length (CVE-2021-3504)
+  resolves: rhbz#1950501
+
 * Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.3.18
 - Resolves: bz#1810193
   (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
