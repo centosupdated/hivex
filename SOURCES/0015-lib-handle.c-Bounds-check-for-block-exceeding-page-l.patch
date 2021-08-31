@@ -1,7 +1,7 @@
 From 690e51511c532194fcff6450fe4e272a58920ba4 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 15 Apr 2021 15:50:13 +0100
-Subject: [PATCH 15/15] lib/handle.c: Bounds check for block exceeding page
+Subject: [PATCH 15/16] lib/handle.c: Bounds check for block exceeding page
  length (CVE-2021-3504)
 
 Hives are encoded as fixed-sized pages containing smaller variable-

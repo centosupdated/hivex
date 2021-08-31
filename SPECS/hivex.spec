@@ -7,7 +7,7 @@
 
 Name:           hivex
 Version:        1.3.10
-Release:        6.11%{?dist}
+Release:        6.12%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -47,6 +47,9 @@ Patch0014:      0014-Increase-HIVEX_MAX_SUBKEYS-and-HIVEX_MAX_VALUES.patch
 
 # Bounds check for block exceeding page length (CVE-2021-3504).
 Patch0015:      0015-lib-handle.c-Bounds-check-for-block-exceeding-page-l.patch
+
+# Limit recursion in ri-records (CVE-2021-3622).
+Patch0016:      0016-lib-node.c-Limit-recursion-in-ri-records-CVE-2021-36.patch
 
 # Patch generated code (because we can't assume we have OCaml on all
 # arches).  To construct this you need to do 'make prep', run the
@@ -303,6 +306,10 @@ rm $RPM_BUILD_ROOT%{python_sitearch}/libhivexmod.la
 
 
 %changelog
+* Mon Aug  2 2021 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-6.12
+- Limit recursion in ri-records (CVE-2021-3622)
+  resolves: rhbz#1976193
+
 * Fri Apr 16 2021 Richard W.M. Jones <rjones@redhat.com> - 1.3.10-6.11
 - Bounds check for block exceeding page length (CVE-2021-3504)
   resolves: rhbz#1950500

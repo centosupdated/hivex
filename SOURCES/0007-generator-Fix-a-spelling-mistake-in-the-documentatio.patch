@@ -1,7 +1,7 @@
 From 026a1a2e01795defcfe5b638347671e09fcec2b6 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 20 May 2014 10:48:40 +0100
-Subject: [PATCH 07/15] generator: Fix a spelling mistake in the documentation
+Subject: [PATCH 07/16] generator: Fix a spelling mistake in the documentation
  (RHBZ#1099286).
 
 (cherry picked from commit cea8dbf029029a725768caa14ddc876f56bfd878)

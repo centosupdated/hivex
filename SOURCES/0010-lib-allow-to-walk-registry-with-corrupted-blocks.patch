@@ -1,7 +1,7 @@
 From 8e187357f466c31a9e75ac4924b32bbf4823e73f Mon Sep 17 00:00:00 2001
 From: Dawid Zamirski <dzamirski@datto.com>
 Date: Thu, 16 Feb 2017 18:17:24 -0500
-Subject: [PATCH 10/15] lib: allow to walk registry with corrupted blocks
+Subject: [PATCH 10/16] lib: allow to walk registry with corrupted blocks
 
 Only when HIVEX_OPEN_UNSAFE flag is set.
 

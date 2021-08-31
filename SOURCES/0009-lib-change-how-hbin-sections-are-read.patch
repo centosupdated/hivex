@@ -1,7 +1,7 @@
 From f80b9b31f99ccdc06887c23dab46a37fc4f4ce74 Mon Sep 17 00:00:00 2001
 From: Dawid Zamirski <dzamirski@datto.com>
 Date: Thu, 16 Feb 2017 18:17:23 -0500
-Subject: [PATCH 09/15] lib: change how hbin sections are read.
+Subject: [PATCH 09/16] lib: change how hbin sections are read.
 
 Only when HIVEX_OPEN_UNSAFE flag is set:
 
