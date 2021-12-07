@@ -10,7 +10,7 @@
 
 Name:           hivex
 Version:        1.3.21
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -25,6 +25,8 @@ Source1:        http://libguestfs.org/download/hivex/%{name}-%{version}.tar.gz.s
 %if 0%{verify_tarball_signature}
 Source2:       libguestfs.keyring
 %endif
+
+Patch0000:      0001-lib-write-improve-key-collation-compatibility-with-Windows.patch
 
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-devel
@@ -323,6 +325,10 @@ fi
 
 
 %changelog
+* Tue Sep 14 2021 Laszlo Ersek <lersek@redhat.com> - 1.3.21-3
+- Bring key collation order closer to that of Windows.
+- Resolves: RHBZ#1648524.
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.3.21-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
