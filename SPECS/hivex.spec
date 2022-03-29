@@ -10,7 +10,7 @@
 
 Name:           hivex
 Version:        1.3.18
-Release:        21%{?dist}
+Release:        23%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPLv2
@@ -32,6 +32,9 @@ Patch0002:      0002-Win-Hivex-Regedit-Ignore-comments.patch
 
 # Bounds check for block exceeding page length (CVE-2021-3504).
 Patch0003:      0001-lib-handle.c-Bounds-check-for-block-exceeding-page-l.patch
+
+# Limit recursion in ri-records (CVE-2021-3622).
+Patch0004:      0001-lib-node.c-Limit-recursion-in-ri-records-CVE-2021-36.patch
 
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-devel
@@ -277,6 +280,14 @@ fi
 
 
 %changelog
+* Mon Sep  6 2021 Richard W.M. Jones <rjones@redhat.com> - 1.3.18-23
+- Limit recursion in ri-records (CVE-2021-3622)
+  resolves: rhbz#1976194
+
+* Thu Sep 2 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.3.18-22.el8
+- Resolves: bz#2000225
+  (Rebase virt:rhel module:stream based on AV-8.6)
+
 * Sat Apr 17 2021 Richard W.M. Jones <rjones@redhat.com> - 1.3.18-21
 - Bounds check for block exceeding page length (CVE-2021-3504)
   resolves: rhbz#1950501
